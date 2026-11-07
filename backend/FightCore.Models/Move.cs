@@ -1,5 +1,4 @@
 using FightCore.Models.Base;
-using FightCore.Models.Subactions;
 
 namespace FightCore.Models
 {
@@ -49,8 +48,6 @@ namespace FightCore.Models
         public string PngUrl { get; set; }
 
         public bool IsInterpolated { get; set; }
-
-        //public List<MoveSubaction> MoveSubactions { get; set; }
 
         public List<Source> Sources { get; set; }
 
