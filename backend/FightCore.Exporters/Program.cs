@@ -6,8 +6,6 @@ using FightCore.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using FightCore.Exporters;
-using FightCore.External.MeleeDatabase;
-using FightCore.Models;
 
 var configuration = new ConfigurationBuilder().AddJsonFile("appsettings.json").Build();
 var dbContextOptions =
@@ -37,7 +35,6 @@ foreach (var character in export)
 }
 
 await Exporter.Export(export, folder, "characters");
-await DatabaseCreator.Export(export, Path.Combine(folder, "test.db"));
 
 foreach (var character in export)
 {
@@ -45,7 +42,6 @@ foreach (var character in export)
 	{
 		move.Character = null;
 		move.CharacterId = default;
-		//move.MoveSubactions = null;
 
 		return move;
 	});

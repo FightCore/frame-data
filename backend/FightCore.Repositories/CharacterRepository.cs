@@ -44,11 +44,6 @@ namespace FightCore.Repositories
                 .ThenInclude(alternative => alternative.Credit)
                 .Include(character => character.Moves)
                 .ThenInclude(move => move.AnimationCredit)
-    //            .ThenInclude(move => move.MoveSubactions)
-    //            .ThenInclude(moveSubaction => moveSubaction.Subaction)
-    //            .ThenInclude(subaction => subaction.Commands)
-				//.Include(character => character.Subactions)
-    //            .ThenInclude(subaction => subaction.Commands)
                 .AsSplitQuery()
 				.ToListAsync();
         }
