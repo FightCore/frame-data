@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 
 namespace FightCore.Models
 {
-    public class Hitbox : BaseEntity
+    public class Hitbox : Entity
     {
         public string Name { get; set; }
 

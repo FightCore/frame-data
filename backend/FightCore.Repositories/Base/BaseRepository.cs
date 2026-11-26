@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FightCore.Repositories.Base
 {
     public interface IBaseRepository<TModel>
-        where TModel : BaseEntity
+        where TModel : Entity
     {
         Task<TModel?> GetById(long id);
 
@@ -14,7 +14,7 @@ namespace FightCore.Repositories.Base
     }
 
     public class BaseRepository<TModel> : IBaseRepository<TModel>
-        where TModel : BaseEntity
+        where TModel : Entity
     {
         private readonly DbSet<TModel> _dbSet;
 

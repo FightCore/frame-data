@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace FightCore.Models.Base
 {
-    public abstract class BaseEntity
+    public abstract class Entity
     {
         [Key]
         public long Id { get; set; }

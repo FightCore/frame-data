@@ -2,7 +2,7 @@ using FightCore.Models.Base;
 
 namespace FightCore.Models
 {
-    public class Move : BaseEntity
+    public class Move : Entity
     {
         public string Name { get; set; }
 

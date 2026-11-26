@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace FightCore.Models
 {
-	public class AlternativeAnimation : BaseEntity
+	public class AlternativeAnimation : Entity
 	{
 		public string Description { get; set; }
 

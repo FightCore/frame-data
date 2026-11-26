@@ -4,7 +4,7 @@ using FightCore.Repositories.Base;
 namespace FightCore.Services.Base
 {
     public interface IBaseService<TModel>
-        where TModel : BaseEntity
+        where TModel : Entity
     {
         Task<TModel> GetById(long id);
 
@@ -14,7 +14,7 @@ namespace FightCore.Services.Base
     }
 
     public class BaseService<TModel, TRepository> : IBaseService<TModel>
-        where TModel : BaseEntity
+        where TModel : Entity
         where TRepository : IBaseRepository<TModel>
     {
         protected TRepository Repository { get; }

@@ -2,7 +2,7 @@
 
 namespace FightCore.Models
 {
-	public class Hit : BaseEntity
+	public class Hit : Entity
 	{
 		public List<Hitbox> Hitboxes { get; set; }
 

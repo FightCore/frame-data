@@ -2,7 +2,7 @@
 
 namespace FightCore.Models
 {
-    public class Character : BaseEntity
+    public class Character : Entity
     {
         public string Name { get; set; }
 

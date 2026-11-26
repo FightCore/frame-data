@@ -2,7 +2,7 @@
 
 namespace FightCore.Models
 {
-	public class Source : BaseEntity
+	public class Source : Entity
 	{
 
 		public string Name { get; set; }

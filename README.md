@@ -3,9 +3,8 @@
 The frame data for [FightCore](https://www.fightcore.gg) both in database form as
 well as several scripts that have helped within the creation of this data.
 
-The frame data is setup using Microsoft SQL Server 2022, the .bak file can be found
-at `database/framedata.bak`. With an extra `.bacpac` provided for a smaller
-download size.
+The frame data is stored in PostgreSQL 17. The most recent backup is
+`database/postgres-latest-dump.sql`, with dated backups in `database/dumps/`.
 
 ## JSON and CSV files
 
@@ -17,10 +16,70 @@ These are used in different FightCore products, but are free to be used by other
 
 ## Setup
 
-There is a Dockerfile that can be used to not install SQL Server locally.
-Note that this Dockerfile takes several minutes to build as it restores the database.
-I'd recommend setting up a separate SQL server (can be done with the provided `database/docker-compose.yml`)
-and restoring the data on there.
+Requirements: Docker and the [.NET 9 SDK](https://dotnet.microsoft.com/download).
+The commands below use `<` and `>` file redirection, so on Windows run them in
+Git Bash or WSL, not PowerShell.
+
+### 1. Start the database
+
+```sh
+cd database
+docker compose up -d
+```
+
+This starts Postgres on `localhost:5432` (user `postgres`, password `localcontainer`)
+and stores its data in `database/db-data`.
+
+### 2. Restore the backup
+
+```sh
+docker exec fightcore_postgres createdb -U postgres FrameData
+docker exec -i fightcore_postgres psql -U postgres -d FrameData -v ON_ERROR_STOP=1 < database/postgres-latest-dump.sql
+```
+
+The backup already contains every script in `migrations/`, so there is nothing
+else to apply after a restore.
+
+### 3. Run the GraphQL API
+
+```sh
+cd backend
+dotnet run --project FightCore.GraphQL
+```
+
+The connection string is in `backend/FightCore.GraphQL/appsettings.Development.json`.
+
+### 4. Regenerate the exports
+
+The exporters read `appsettings.json` from the current directory, so run them
+from their project folder. Output goes to the folder set in `Exports:Folder`
+(default `C:/tmp/exports`), which can then be copied into `data/`.
+
+```sh
+cd backend/FightCore.Exporters
+dotnet run
+
+cd ../Fightcore.MeleeSearchExporter
+dotnet run
+```
+
+## Making changes to the data
+
+1. Add a numbered SQL script to `migrations/` (e.g. `023-description.sql`).
+2. Apply it to your local database:
+
+   ```sh
+   docker exec -i fightcore_postgres psql -U postgres -d FrameData -v ON_ERROR_STOP=1 < migrations/023-description.sql
+   ```
+
+3. Update the backup:
+
+   ```sh
+   docker exec fightcore_postgres pg_dump -U postgres FrameData > database/postgres-latest-dump.sql
+   ```
+
+   Optionally keep a dated copy in `database/dumps/` named
+   `postgres_localhost-YYYY_MM_DD_HH_MM_SS-dump.sql`.
 
 ## Contributing
 
